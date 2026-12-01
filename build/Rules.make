@@ -54,14 +54,14 @@ export BUILD_OS_TYPE ?= baremetal
 
 ifeq ($(OS),Windows_NT)
   # Paths for windows machine
-    CCS_PATH := C:/ti/ccs2040/ccs
+    CCS_PATH := C:/ti/ccs2110/ccs
     export EB_PATH?=C:/EB
 else
-    CCS_PATH := /opt/ti/ccs2040/ccs
+    CCS_PATH := /opt/ti/ccs2110/ccs
     export EB_PATH?=/opt/EB
 endif
 
-export TOOLCHAIN_R5_VERSION=ti-cgt-armllvm_4.0.4.LTS
+export TOOLCHAIN_R5_VERSION=ti-cgt-armllvm_5.1.1.LTS
 ifeq ($(OS),Windows_NT)
   # Paths for windows machine
   ifeq ($(COMPILER),TI_COMPILER)

@@ -1,6 +1,6 @@
 # Introduction
 
-This is the release note for MCAL AM26xx 26.02.00 done on 24-Nov-2026.
+This is the release note for MCAL AM26xx 26.02.00 done on 02-Dec-2026.
 The MCAL package consists of MCAL Driver & Applications for AM26xx family of devices. The MCAL modules are compliant to AUTOSAR specification versioned **4.3.1**.
 Note: This release note describes the changes from previously released version. For details on previous release notes, refer `${MCAL_INSTALL_PATH}/relnotes_archive` folder.
 
@@ -14,8 +14,8 @@ This document details about the supported driver, installation, dependencies, bu
 ## Dependencies
 
 ### Tools and Compilers
-- Code Composer Studio: 20.4.0 or later
-- TI ARM CLANG Compiler Version: 4.0.4
+- Code Composer Studio: 21.0.1 or later
+- TI ARM CLANG Compiler Version: 5.1.1
 - Elektrobit Tresos Studio: 29.3 (EB\_Tresos\_ACG8.8.12\_Installer.zip). Please use link to request access to EB Tresos Studio and License: [Click Here][eb_tresos_download_label]
 
 # What’s New

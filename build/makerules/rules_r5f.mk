@@ -144,11 +144,13 @@ endif
 
 # Object file creation
 # The first $(CC) generates the dependency make files for each of the objects
+# In this step, among the compiler flags added, -M generates dependency files (preprocessor-only); -c stops after object file creation.
+# Hence, -c is removed from -M step to avoid unused flag error with -Werror.
 # The second $(CC) compiles the source to generate object
 $(OBJ_PATHS): $(OBJDIR)/%.$(OBJEXT): %.c
 #	$(ECHO) All flags $(_CFLAGS)
 	$(ECHO) \# Compiling $(PLATFORM):$(CORE):$(PROFILE_$(CORE)):$(APP_NAME)$(MODULE_NAME): $<
-	$(CC) -M -MF$(DEPFILE).P $(_CFLAGS) $(INCLUDES) $(EXT_CFLAGS) $(EXT_INCS) $(CFLAGS_DIROPTS) $(COMPILEMODE) $<
+	$(CC) -M -MF$(DEPFILE).P $(filter-out -c,$(_CFLAGS)) $(INCLUDES) $(EXT_CFLAGS) $(EXT_INCS) $(CFLAGS_DIROPTS) $(COMPILEMODE) $<
 	$(CC) $(_CFLAGS) $(INCLUDES) $(EXT_CFLAGS) $(EXT_INCS) $(CFLAGS_DIROPTS) $(COMPILEMODE) -o $(OBJDIR)/$*.$(OBJEXT) $<
 
 # Implicitly called with --abi=eabi --object_format=elf --silicon_version=7M4 --float_support=FPv4SPD16 --endian=little --code_state=16 --unaligned_access=on --arm_vmrs_si_workaround=off --embedded_constants=on --hll_source=asm --symdebug:none
