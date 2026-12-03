@@ -2769,21 +2769,29 @@ typedef struct {
 #define PINP1_GPIO0                            0X000U
 /*For ZNC Package*/
 #define PINR1_GPIO0                            0X000U
+/*For ZEJ Package*/
+#define PINN3_GPIO0                            0X000U
 
 /* PIN R3, OSPI0_CSN1  functionality */
 #define PINR3_GPIO1                            0X004U
 /*For ZNC Package*/
 #define PINR2_GPIO1                            0X004U
+/*For ZEJ Package*/
+#define PINM3_GPIO1                            0X004U
 
 /* PIN N2, OSPI0_CLK functionality */
 #define PINN2_GPIO2                            0X008U
 /*For ZNC Package*/
 #define PINM2_GPIO2                            0X008U
+/*For ZEJ Package*/
+#define PINL2_GPIO2                            0X008U
 
 /* PIN N1, OSPI0_D0 functionality */
 #define PINN1_GPIO3                            0X00CU
 /*For ZNC Package*/
 #define PINN2_GPIO3                            0X00CU
+/*For ZEJ Package*/
+#define PINM2_GPIO3                            0X00CU
 
 /* PIN N4,OSPI0_D1 functionality */
 #define PINN4_GPIO4                            0X010U
@@ -2794,32 +2802,46 @@ typedef struct {
 #define PINM4_GPIO5                            0X014U
 /*For ZNC Package*/
 #define PINP2_GPIO5                            0X014U
+/*For ZEJ Package*/
+#define PINL3_GPIO5                            0X014U
 
 /* PIN P3, OSPI0_D3 functionality */
 #define PINP3_GPIO6                            0X018U
 /*For ZNC Package*/
 #define PINP1_GPIO6                            0X018U
+/*For ZEJ Package*/
+#define PINN2_GPIO6                            0X018U
 
 /* PIN M1, MCAN0_RX functionality */
 #define PINM1_GPIO7                            0X01CU
 /*For ZNC Package*/
 #define PINK2_GPIO7                            0X01CU
+/*For ZEJ Package*/
+#define PINJ3_GPIO7                            0X01CU
 
 /* PIN L1, MCAN0_TX functionality. ZCZ and ZNC package */
 #define PINL1_GPIO8                            0X020U
+/*For ZEJ Package*/
+#define PINK1_GPIO8                            0X020U
 
 /* PIN L2, MCAN1_RX functionality */
 #define PINL2_GPIO9                            0X024U
 /*For ZNC Package*/
 #define PINJ2_GPIO9                            0X024U
+/*For ZEJ Package*/
+#define PINK2_GPIO9                            0X024U
 
 /* PIN K1, MCAN1_TX functionality. ZCZ and ZNC package */
 #define PINK1_GPIO10                           0X028U
+/*For ZEJ Package*/
+#define PINJ2_GPIO10                           0X028U
 
 /* PIN C11, SPI0_CS0 functionality */
 #define PINC11_GPIO11                          0X02CU
 /*For ZNC Package*/
 #define PINC13_GPIO11                          0X02CU
+/*For ZEJ Package*/
+#define PINB11_GPIO11                          0X02CU
 
 /* PIN A11, SPI0_CLK functionality */
 #define PINA11_GPIO12                          0X030U
@@ -2830,32 +2852,48 @@ typedef struct {
 #define PINC10_GPIO13                          0X034U
 /*For ZNC Package*/
 #define PINB12_GPIO13                          0X034U
+/*For ZEJ Package*/
+#define PINA10_GPIO13                          0X034U
 
 /* PIN B11, SPI0_D1 functionality. ZCZ and ZNC package */
 #define PINB11_GPIO14                          0X038U
+/*For ZEJ Package*/
+#define PINA11_GPIO14                          0X038U
 
 /* PIN C9, SPI1_CS0 functionality */
 #define PINC9_GPIO15                           0X03CU
+/*For ZEJ Package*/
+#define PINB9_GPIO15                           0X03CU
 
 /* PIN A10, SPI1_CLK functionality */
 #define PINA10_GPIO16                          0X040U
+/*For ZEJ Package*/
+#define PINB10_GPIO16                          0X040U
 
 /* PIN B10, SPI1_D0 functionality */
 #define PINB10_GPIO17                          0X044U
+/*For ZEJ Package*/
+#define PINA9_GPIO17                           0X044U
 
 /* PIN D9, SPI1_D1 functionality */
 #define PIND9_GPIO18                           0X048U
+/*For ZEJ Package*/
+#define PINC11_GPIO18                          0X048U
 
 
 /* PIN A9, LIN1_RXD functionality */
 #define PINA9_GPIO19                           0X04CU
 /*For ZNC Package*/
 #define PINA11_GPIO19                          0X04CU
+/*For ZEJ Package*/
+#define PINC10_GPIO19                          0X04CU
 
 /* PIN B9, LIN1_TXD functionality */
 #define PINB9_GPIO20                           0X050U
 /*For ZNC Package*/
 #define PINB10_GPIO20                          0X050U
+/*For ZEJ Package*/
+#define PIND8_GPIO20                           0X050U
 
 /* PIN B8, LIN2_RXD functionality */
 #define PINB8_GPIO21                           0X054U
@@ -2866,122 +2904,172 @@ typedef struct {
 #define PINA8_GPIO22                           0X058U
 /*For ZNC Package*/
 #define PINB9_GPIO22                           0X058U
+/*For ZEJ Package*/
+#define PINC9_GPIO22                           0X058U
 
 /* PIN D7, I2C1_SCL functionality */
 #define PIND7_GPIO23                           0X05CU
+/*For ZEJ Package*/
+#define PINB7_GPIO23                           0X05CU
 
 /* PIN C8, I2C1_SDA functionality */
 #define PINC8_GPIO24                           0X060U
+/*For ZEJ Package*/
+#define PINA8_GPIO24                           0X060U
 
 /* PIN C7, UART0_RTSN functionality */
 #define PINC7_GPIO25                           0X064U
 /*For ZNC Package*/
 #define PINC9_GPIO25                           0X064U
+/*For ZEJ Package*/
+#define PINC8_GPIO25                           0X064U
 
 /* PIN B7, UART0_CTSN functionality */
 #define PINB7_GPIO26                           0X068U
 /*For ZNC Package*/
 #define PINA9_GPIO26                           0X068U
+/*For ZEJ Package*/
+#define PINA7_GPIO26                           0X068U
 
 /* PIN A7, UART0_RXD functionality */
 #define PINA7_GPIO27                           0X06CU
 /*For ZNC Package*/
 #define PINA8_GPIO27                           0X06CU
+/*For ZEJ Package*/
+#define PINA6_GPIO27                           0X06CU
 
 /* PIN A6, UART0_TXD functionality */
 #define PINA6_GPIO28                           0X070U
 /*For ZNC Package*/
 #define PINB8_GPIO28                           0X070U
+/*For ZEJ Package*/
+#define PINB6_GPIO28                           0X070U
 
 /* PIN R17, RGMII1_RXC functionality */
 #define PINR17_GPIO29                          0X074U
 /*For ZNC Package*/
 #define PINV19_GPIO29                          0X074U
+/*For ZEJ Package*/
+#define PINP16_GPIO29                          0X074U
 
 /* PIN R18, RGMII1_RX_CTL functionality */
 #define PINR18_GPIO30                          0X078U
 /*For ZNC Package*/
 #define PINU17_GPIO30                          0X078U
+/*For ZEJ Package*/
+#define PINM14_GPIO30                          0X078U
 
 /* PIN U17, RGMII1_RD0 functionality */
 #define PINU17_GPIO31                          0X07CU
 /*For ZNC Package*/
 #define PINW17_GPIO31                          0X07CU
+/*For ZEJ Package*/
+#define PINP14_GPIO31                          0X07CU
 
 /* PIN T17, RGMII1_RD1 functionality */
 #define PINT17_GPIO32                          0X080U
 /*For ZNC Package*/
 #define PINV17_GPIO32                          0X080U
+/*For ZEJ Package*/
+#define PINP15_GPIO32                          0X080U
 
 /* PIN U18, RGMII1_RD2 functionality */
 #define PINU18_GPIO33                          0X084U
 /*For ZNC Package*/
 #define PINW18_GPIO33                          0X084U
+/*For ZEJ Package*/
+#define PINR16_GPIO33                          0X084U
 
 /* PIN T18, RGMII1_RD3 functionality */
 #define PINT18_GPIO34                          0X088U
 /*For ZNC Package*/
 #define PINV18_GPIO34                          0X088U
+/*For ZEJ Package*/
+#define PINN14_GPIO34                          0X088U
 
 /* PIN N18, RGMII1_TXC functionality */
 #define PINN18_GPIO35                          0X08CU
 /*For ZNC Package*/
 #define PINR18_GPIO35                          0X08CU
+/*For ZEJ Package*/
+#define PINL15_GPIO35                          0X08CU
 
 /* PIN M18, RGMII1_TX_CTL functionality */
 #define PINM18_GPIO36                          0X090U
 /*For ZNC Package*/
 #define PINT19_GPIO36                          0X090U
+/*For ZEJ Package*/
+#define PINM16_GPIO36                          0X090U
 
 /* PIN P16, RGMII1_TD0 functionality */
 #define PINP16_GPIO37                          0X094U
 /*For ZNC Package*/
 #define PINU18_GPIO37                          0X094U
+/*For ZEJ Package*/
+#define PINN15_GPIO37                          0X094U
 
 /* PIN P17, RGMII1_TD1 functionality */
 #define PINP17_GPIO38                          0X098U
 /*For ZNC Package*/
 #define PINU19_GPIO38                          0X098U
+/*For ZEJ Package*/
+#define PINN16_GPIO38                          0X098U
 
 /* PIN P18, RGMII1_TD2 functionality */
 #define PINP18_GPIO39                          0X09CU
 /*For ZNC Package*/
 #define PINR17_GPIO39                          0X09CU
+/*For ZEJ Package*/
+#define PINL13_GPIO39                          0X09CU
 
 /* PIN N17, RGMII1_TD3 functionality */
 #define PINN17_GPIO40                          0X0A0U
 /*For ZNC Package*/
 #define PINT18_GPIO40                          0X0A0U
+/*For ZEJ Package*/
+#define PINM15_GPIO40                          0X0A0U
 
 /* PIN N16, MDIO_MDIO functionality */
 #define PINN16_GPIO41                          0X0A4U
 /*For ZNC Package*/
 #define PINP18_GPIO41                          0X0A4U
+/*For ZEJ Package*/
+#define PINL16_GPIO41                          0X0A4U
 
 /* PIN M17, MDIO_MDC functionality */
 #define PINM17_GPIO42                          0X0A8U
 /*For ZNC Package*/
 #define PINR19_GPIO42                          0X0A8U
+/*For ZEJ Package*/
+#define PINL14_GPIO42                          0X0A8U
 
 /* PIN B2, EPWM0_A functionality */
 #define PINB2_GPIO43                           0X0ACU
 /*For ZNC Package*/
 #define PINB5_GPIO43                           0X0ACU
+/*For ZEJ Package*/
+#define PINA4_GPIO43                           0X0ACU
 
 /* PIN B1, EPWM0_B functionality */
 #define PINB1_GPIO44                           0X0B0U
 /*For ZNC Package*/
 #define PINA6_GPIO44                           0X0B0U
+/*For ZEJ Package*/
+#define PINA5_GPIO44                           0X0B0U
 
 /* PIN D3, EPWM1_A functionality */
 #define PIND3_GPIO45                           0X0B4U
 /*For ZNC Package*/
 #define PINA5_GPIO45                           0X0B4U
+/*For ZEJ Package*/
+#define PINB4_GPIO45                           0X0B4U
 
 /* PIN D2, EPWM1_B functionality */
 #define PIND2_GPIO46                           0X0B8U
 /*For ZNC Package*/
 #define PINA4_GPIO46                           0X0B8U
+/*For ZEJ Package*/
+#define PINC5_GPIO46                           0X0B8U
 
 /* PIN C2, EPWM2_A  functionality */
 #define PINC2_GPIO47                           0X0BCU
@@ -2992,16 +3080,22 @@ typedef struct {
 #define PINC1_GPIO48                           0X0C0U
 /*For ZNC Package*/
 #define PINB4_GPIO48                           0X0C0U
+/*For ZEJ Package*/
+#define PINA2_GPIO48                           0X0C0U
 
 /* PIN E2, EPWM3_A functionality */
 #define PINE2_GPIO49                           0X0C4U
 /*For ZNC Package*/
 #define PINA2_GPIO49                           0X0C4U
+/*For ZEJ Package*/
+#define PINB2_GPIO49                           0X0C4U
 
 /* PIN E3, PADAI functionality */
 #define PINE3_GPIO50                           0X0C8U
 /*For ZNC Package*/
 #define PINB2_GPIO50                           0X0C8U
+/*For ZEJ Package*/
+#define PINC4_GPIO50                           0X0C8U
 
 /* PIN D1, EPWM4_A functionality */
 #define PIND1_GPIO51                           0X0CCU
@@ -3012,6 +3106,8 @@ typedef struct {
 #define PINE4_GPIO52                           0X0D0U
 /*For ZNC Package*/
 #define PINB3_GPIO52                           0X0D0U
+/*For ZEJ Package*/
+#define PINC1_GPIO52                           0X0D0U
 
 /* PIN F2, EPWM5_A functionality */
 #define PINF2_GPIO53                           0X0D4U
@@ -3022,6 +3118,8 @@ typedef struct {
 #define PING2_GPIO54                           0X0D8U
 /*For ZNC Package*/
 #define PINC1_GPIO54                           0X0D8U
+/*For ZEJ Package*/
+#define PIND3_GPIO54                           0X0D8U
 
 /* PIN E1, EPWM6_A functionality */
 #define PINE1_GPIO55                           0X0DCU
@@ -3032,6 +3130,8 @@ typedef struct {
 #define PINF3_GPIO56                           0X0E0U
 /*For ZNC Package*/
 #define PINE2_GPIO56                           0X0E0U
+/*For ZEJ Package*/
+#define PINF4_GPIO56                           0X0E0U
 
 /* PIN F4, PADAP functionality */
 #define PINF4_GPIO57                           0X0E4U
@@ -3047,11 +3147,15 @@ typedef struct {
 #define PING3_GPIO59                           0X0ECU
 /*For ZNC Package*/
 #define PINE1_GPIO59                           0X0ECU
+/*For ZEJ Package*/
+#define PINE2_GPIO59                           0X0ECU
 
 /* PIN H2, EPWM8_B functionality */
 #define PINH2_GPIO60                           0X0F0U
 /*For ZNC Package*/
 #define PINF1_GPIO60                           0X0F0U
+/*For ZEJ Package*/
+#define PINE1_GPIO60                           0X0F0U
 
 /* PIN G1, PADAT functionality */
 #define PING1_GPIO61                           0X0F4U
@@ -3062,6 +3166,8 @@ typedef struct {
 #define PINJ2_GPIO62                           0X0F8U
 /*For ZNC Package*/
 #define PING1_GPIO62                           0X0F8U
+/*For ZEJ Package*/
+#define PINF3_GPIO62                           0X0F8U
 
 
 /* PIN G4,GPIO63 functionality */
@@ -3075,6 +3181,8 @@ typedef struct {
 
 /* PIN J1,GPIO66 functionality */
 #define PINJ1_GPIO66                           0X108U
+/*For ZEJ Package*/
+#define PING3_GPIO66                           0X108U
 
 /* PIN K2,PR1_PRU0_GPIO0 functionality */
 #define PINK2_GPIO67                           0X10CU
@@ -3085,6 +3193,8 @@ typedef struct {
 #define PINJ4_GPIO68                           0X110U
 /*For ZNC Package*/
 #define PINH1_GPIO68                           0X110U
+/*For ZEJ Package*/
+#define PINH3_GPIO68                           0X110U
 
 /* PIN K4,PR1_PRU0_GPIO2 functionality */
 #define PINK4_GPIO69                           0X114U
@@ -3095,36 +3205,50 @@ typedef struct {
 #define PINK3_GPIO70                           0X118U
 /*For ZNC Package*/
 #define PINJ1_GPIO70                           0X118U
+/*For ZEJ Package*/
+#define PING1_GPIO70                           0X118U
 
 /* PIN V17,PR1_PRU1_GPIO0 functionality */
 #define PINV17_GPIO71                          0X11CU
 /*For ZNC Package*/
 #define PINV15_GPIO71                          0X11CU
+/*For ZEJ Package*/
+#define PINR14_GPIO71                          0X11CU
 
 /* PIN T16,PR1_PRU1_GPIO1 functionality */
 #define PINT16_GPIO72                          0X120U
 /*For ZNC Package*/
 #define PINW15_GPIO72                          0X120U
+/*For ZEJ Package*/
+#define PINT14_GPIO72                          0X120U
 
 /* PIN P15,PR1_PRU1_GPIO2 functionality */
 #define PINP15_GPIO73                          0X124U
 /*For ZNC Package*/
 #define PINW16_GPIO73                          0X124U
+/*For ZEJ Package*/
+#define PINT15_GPIO73                          0X124U
 
 /* PIN R16,PR1_PRU1_GPIO9 functionality */
 #define PINR16_GPIO74                          0X128U
 /*For ZNC Package*/
 #define PINV16_GPIO74                          0X128U
+/*For ZEJ Package*/
+#define PINR15_GPIO74                          0X128U
 
 /* PIN L3, UART1_RXD functionality */
 #define PINL3_GPIO75                           0X12CU
 /*For ZNC Package*/
 #define PINL2_GPIO75                           0X12CU
+/*For ZEJ Package*/
+#define PINM1_GPIO75                           0X12CU
 
 /* PIN M3, UART1_TXD functionality */
 #define PINM3_GPIO76                           0X130U
 /*For ZNC Package*/
 #define PINM1_GPIO76                           0X130U
+/*For ZEJ Package*/
+#define PINL1_GPIO76                           0X130U
 
 /* PIN B6, MMC_CLK functionality */
 #define PINB6_GPIO77                           0X134U
@@ -3154,83 +3278,117 @@ typedef struct {
 #define PINL17_GPIO85                          0X154U
 /*For ZNC Package*/
 #define PINN17_GPIO85                          0X154U
+/*For ZEJ Package*/
+#define PINK15_GPIO85                          0X154U
 
 /* PIN L18, PR0_MDIO_MDC functionality */
 #define PINL18_GPIO86                          0X158U
 /*For ZNC Package*/
 #define PINP19_GPIO86                          0X158U
+/*For ZEJ Package*/
+#define PINK16_GPIO86                          0X158U
 
 /* PIN G17, PADCR functionality. ZCZ and ZNC package */
 #define PING17_GPIO87                          0X15CU
+/*For ZEJ Package*/
+#define PINF14_GPIO87                          0X15CU
 
 /* PIN F17, PADCU functionality */
 #define PINF17_GPIO88                          0X160U
+/*For ZEJ Package*/
+#define PINE15_GPIO88                          0X160U
 
 
 /* PIN G18, PADCV functionality */
 #define PING18_GPIO89                          0X164U
 /*For ZNC Package*/
 #define PINJ18_GPIO89                          0X164U
+/*For ZEJ Package*/
+#define PINE16_GPIO89                          0X164U
 
 /* PIN G15, PADCT functionality */
 #define PING15_GPIO90                          0X168U
 /*For ZNC Package*/
 #define PING19_GPIO90                          0X168U
+/*For ZEJ Package*/
+#define PINE14_GPIO90                          0X168U
 
 /* PIN K15, PADCS functionality */
 #define PINK15_GPIO91                          0X16CU
 /*For ZNC Package*/
 #define PINL18_GPIO91                          0X16CU
+/*For ZEJ Package*/
+#define PINH15_GPIO91                          0X16CU
 
 /* PIN K16, PADCQ functionality */
 #define PINK16_GPIO92                          0X170U
 /*For ZNC Package*/
 #define PINJ19_GPIO92                          0X170U
+/*For ZEJ Package*/
+#define PING15_GPIO92                          0X170U
 
 /* PIN K17, PADCM functionality */
 #define PINK17_GPIO93                          0X174U
 /*For ZNC Package*/
 #define PINM18_GPIO93                          0X174U
+/*For ZEJ Package*/
+#define PINK14_GPIO93                          0X174U
 
 /* PIN K18, PADCN functionality */
 #define PINK18_GPIO94                          0X178U
 /*For ZNC Package*/
 #define PINL19_GPIO94                          0X178U
+/*For ZEJ Package*/
+#define PINH14_GPIO94                          0X178U
 
 /* PIN J18, PADCO functionality */
 #define PINJ18_GPIO95                          0X17CU
 /*For ZNC Package*/
 #define PINK19_GPIO95                          0X17CU
+/*For ZEJ Package*/
+#define PING16_GPIO95                          0X17CU
 
 /* PIN J17, PADCP functionality */
 #define PINJ17_GPIO96                          0X180U
 /*For ZNC Package*/
 #define PINL17_GPIO96                          0X180U
+/*For ZEJ Package*/
+#define PINJ14_GPIO96                          0X180U
 
 /* PIN H18, PADDB functionality */
 #define PINH18_GPIO97                          0X184U
 /*For ZNC Package*/
 #define PINK18_GPIO97                          0X184U
+/*For ZEJ Package*/
+#define PINF16_GPIO97                          0X184U
 
 /* PIN L16, PADDA functionality */
 #define PINL16_GPIO98                          0X188U
 /*For ZNC Package*/
 #define PINM19_GPIO98                          0X188U
+/*For ZEJ Package*/
+#define PINH16_GPIO98                          0X188U
 
 /* PIN M16, PRU1_GPIO11 functionality */
 #define PINM16_GPIO99                          0X18CU
 /*For ZNC Package*/
 #define PINN18_GPIO99                          0X18CU
+/*For ZEJ Package*/
+#define PINJ15_GPIO99                          0X18CU
 
 /* PIN M15, PADCX functionality */
 #define PINM15_GPIO100                         0X190U
 /*For ZNC Package*/
 #define PINN19_GPIO100                         0X190U
+/*For ZEJ Package*/
+#define PINJ16_GPIO100                         0X190U
 
 /* PIN H17, PADCY functionality */
 #define PINH17_GPIO101                         0X194U
 /*For ZNC Package*/
 #define PINH19_GPIO101                         0X194U
+/*For ZEJ Package*/
+#define PINF15_GPIO101                         0X194U
 
 /* PIN H16, PADCZ functionality */
 #define PINH16_GPIO102                         0X198U
@@ -3258,21 +3416,29 @@ typedef struct {
 #define PINE16_GPIO107                         0X1ACU
 /*For ZNC Package*/
 #define PIND19_GPIO107                         0X1ACU
+/*For ZEJ Package*/
+#define PINE13_GPIO107                         0X1ACU
 
 /* PIN F16, PADDG functionality */
 #define PINF16_GPIO108                         0X1B0U
 /*For ZNC Package*/
 #define PINE19_GPIO108                         0X1B0U
+/*For ZEJ Package*/
+#define PIND15_GPIO108                         0X1B0U
 
 /* PIN F18, PADDC functionality */
 #define PINF18_GPIO109                         0X1B4U
 /*For ZNC Package*/
 #define PING18_GPIO109                         0X1B4U
+/*For ZEJ Package*/
+#define PIND14_GPIO109                         0X1B4U
 
 /* PIN G16, PADDD functionality */
 #define PING16_GPIO110                         0X1B8U
 /*For ZNC Package*/
 #define PINF18_GPIO110                         0X1B8U
+/*For ZEJ Package*/
+#define PIND16_GPIO110                         0X1B8U
 
 /* PIN E17, PADDE functionality. ZCZ and ZNC package */
 #define PINE17_GPIO111                         0X1BCU
@@ -3324,46 +3490,68 @@ typedef struct {
 #define PINP2_GPIO121                          0X1E4U
 /*For ZNC Package*/
 #define PINT1_GPIO121                          0X1E4U
+/*For ZEJ Package*/
+#define PINP3_GPIO121                          0X1E4U
 
 
 /* PIN B16, PADEP functionality */
 #define PINB16_GPIO122                         0X01E8U
+/*For ZEJ Package*/
+#define PINC15_GPIO122                         0X1E8U
 
 /* PIN D14, PADET functionality */
 #define PIND14_GPIO123                          0X1ECU
+/*For ZEJ Package*/
+#define PINA15_GPIO123                         0X1ECU
 
 /* PIN A16, PADEQ functionality */
 #define PINA16_GPIO124                          0X01F0U
+/*For ZEJ Package*/
+#define PINC16_GPIO124                         0X1F0U
 
 /* PIN D13, PADEU functionality */
 #define PIND13_GPIO125                          0X1F4U
+/*For ZEJ Package*/
+#define PINC14_GPIO125                         0X1F4U
 
 /* PIN B15, PADER functionality */
 #define PINB15_GPIO126                         0X1F8U
 /*For ZNC Package*/
 #define PINA17_GPIO126                         0X1F8U
+/*For ZEJ Package*/
+#define PINB16_GPIO126                         0X1F8U
 
 /* PIN C13, PADEV functionality */
 #define PINC13_GPIO127                         0X1FCU
 /*For ZNC Package*/
 #define PINA16_GPIO127                         0X1FCU
+/*For ZEJ Package*/
+#define PINA14_GPIO127                         0X1FCU
 
 
 /* PIN A15, PADES functionality */
 #define PINA15_GPIO128                          0X200U
+/*For ZEJ Package*/
+#define PINB15_GPIO128                         0X200U
 
 /* PIN C14, PADEW functionality */
 #define PINC14_GPIO129                          0X0204U
+/*For ZEJ Package*/
+#define PINB14_GPIO129                         0X204U
 
 /* PIN B14, PADBH functionality */
 #define PINB14_GPIO130                         0X208U
 /*For ZNC Package*/
 #define PINB15_GPIO130                         0X208U
+/*For ZEJ Package*/
+#define PIND13_GPIO130                         0X208U
 
 /* PIN A14, PADBI functionality */
 #define PINA14_GPIO131                         0X20CU
 /*For ZNC Package*/
 #define PINA15_GPIO131                         0X20CU
+/*For ZEJ Package*/
+#define PINC13_GPIO131                         0X20CU
 
 /* PIN C12, PADBK functionality */
 #define PINC12_GPIO132                         0X210U
@@ -3374,9 +3562,13 @@ typedef struct {
 #define PIND11_GPIO133                         0X214U
 /*For ZNC Package*/
 #define PINB14_GPIO133                         0X214U
+/*For ZEJ Package*/
+#define PINB13_GPIO133                         0X214U
 
 /* PIN B13, PADBN functionality. ZCZ and ZNC package */
 #define PINB13_GPIO134                         0X218U
+/*For ZEJ Package*/
+#define PINB12_GPIO134                         0X218U
 
 /* PIN A13 PADBM functionality. ZCZ and ZNC package */
 #define PINA13_GPIO135                         0X21CU
@@ -3390,16 +3582,22 @@ typedef struct {
 #define PINM2_GPIO138                          0X228U
 /*For ZNC Package*/
 #define PINJ3_GPIO138                          0X228U
+/*For ZEJ Package*/
+#define PINH1_GPIO138                          0X228U
 
 /* PIN V2 USB0_DP functionality */
 #define PINV2_GPIO139                          0X22CU
 /*For ZNC Package*/
 #define PINV1_GPIO139                          0X22CU
+/*For ZEJ Package*/
+#define PINR1_GPIO139                          0X22CU
 
 /* PIN U3 USB0_DM functionality */
 #define PINU3_GPIO140                          0X230U
 /*For ZNC Package*/
 #define PINU1_GPIO140                          0X230U
+/*For ZEJ Package*/
+#define PINP1_GPIO140                          0X230U
 
 /* PIN C3, PADFP functionality */
 #define PINC3_WARMRSTn                         0X0234U

@@ -1392,6 +1392,18 @@ sint32 MCAN_msgRAMConfig(uint32 baseAddr, const MCAN_MsgRAMConfigParams *msgRAMC
 uint32 MCAN_writeMsgRam(uint32 baseAddr, uint32 memType, uint32 bufNum, const MCAN_TxBufElement *elem);
 
 /**
+ * \brief   This API is used to read the Tx FIFO/Queue status (TXFQS register).
+ *          The put index and full flag are valid in both Tx FIFO and Tx Queue mode.
+ *          The get index and free level are valid in Tx FIFO mode only.
+ *
+ * \param   baseAddr        Base Address of the MCAN Registers.
+ * \param   txStatus        Pointer to #MCAN_TxFIFOStatus, filled by this API.
+ *
+ * \return  None.
+ */
+void MCAN_getTxFIFOQueStatus(uint32 baseAddr, MCAN_TxFIFOStatus *txStatus);
+
+/**
  * \brief   This API will set Tx Buffer Add Request.
  *
  * \param   baseAddr        Base Address of the MCAN Registers.

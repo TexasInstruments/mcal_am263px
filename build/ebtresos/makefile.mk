@@ -35,8 +35,13 @@ ifeq ($(PACKAGE),$(filter $(PACKAGE), ZNC))
 	$(ECHO) Copying Port_TI_$(EB_PLATFORM)_ZNC Plugins to EB Tresos plugins folder for $(EB_PLATFORM) ...
 	$(COPY) -rf $(MCAL_PATH)/mcal_config/plugins/$(EB_PLATFORM)/Port_TI_$(EB_PLATFORM)_ZNC $(EB_PATH)/tresos/plugins/
 else
+ifeq ($(PACKAGE),$(filter $(PACKAGE), ZEJ))
+	$(ECHO) Copying Port_TI_$(EB_PLATFORM)_ZEJ Plugins to EB Tresos plugins folder for $(EB_PLATFORM) ...
+	$(COPY) -rf $(MCAL_PATH)/mcal_config/plugins/$(EB_PLATFORM)/Port_TI_$(EB_PLATFORM)_ZEJ $(EB_PATH)/tresos/plugins/
+else
 	$(ECHO) Copying Port_TI_$(EB_PLATFORM)_ZCZ Plugins to EB Tresos plugins folder for $(EB_PLATFORM) ...
 	$(COPY) -rf $(MCAL_PATH)/mcal_config/plugins/$(EB_PLATFORM)/Port_TI_$(EB_PLATFORM)_ZCZ $(EB_PATH)/tresos/plugins/
+endif
 endif
 endif
 

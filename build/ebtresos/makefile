@@ -4,7 +4,7 @@ include $(MCAL_PATH)/build/imports.mk
 EB_MAKE_PATH=$(MCAL_PATH)/build/ebtresos
 EB_MAKE_FILE=makefile.mk
 
-.PHONY: all copy_plugins delete_plugins AM263x_targets AM263Px_targets AM261x_targets AM261x_ZNC_targets
+.PHONY: all copy_plugins delete_plugins AM263x_targets AM263Px_targets AM261x_targets AM261x_ZNC_targets AM261x_ZEJ_targets
 
 all: move_plugins copy_plugins $(EB_PLATFORM)_targets delete_plugins moveback_plugins
 ifeq ($(PLATFORM),$(filter $(PLATFORM), am263px))
@@ -13,6 +13,7 @@ ifeq ($(PLATFORM),$(filter $(PLATFORM), am263px))
 endif
 ifeq ($(PLATFORM),$(filter $(PLATFORM), am261))
 	$(MAKE) AM261x_ZNC_targets
+	$(MAKE) AM261x_ZEJ_targets
 endif
 
 move_plugins:
@@ -70,3 +71,8 @@ AM261x_ZNC_targets:
 	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) copy_plugins   EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZNC
 	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) all            EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZNC EB_PROJECT_NAME=AM261x_Port_ZNC EB_PROJECT_PATH=$(MCAL_PATH)/mcal/examples_config/Port_Demo_Cfg/soc/am261/tresos_znc EB_OUTPUT_PATH=$(MCAL_PATH)/mcal/examples_config/Port_Demo_Cfg/soc/am261/tresos_znc/output
 	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) delete_plugins EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZNC
+
+AM261x_ZEJ_targets:
+	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) copy_plugins   EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZEJ
+	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) all            EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZEJ EB_PROJECT_NAME=AM261x_Port_ZEJ EB_PROJECT_PATH=$(MCAL_PATH)/mcal/examples_config/Port_Demo_Cfg/soc/am261/tresos_zej EB_OUTPUT_PATH=$(MCAL_PATH)/mcal/examples_config/Port_Demo_Cfg/soc/am261/tresos_zej/output
+	$(MAKE) -C $(EB_MAKE_PATH) -f $(EB_MAKE_FILE) delete_plugins EB_PLATFORM=$(EB_PLATFORM) PACKAGE=ZEJ

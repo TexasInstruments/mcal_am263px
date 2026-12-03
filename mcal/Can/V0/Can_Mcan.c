@@ -617,7 +617,12 @@ void Can_mcanCancelledMessagesReset(Can_ControllerObjType *canController, const 
 
     baseAddr = canController->canControllerConfig_PC.CntrAddr;
 
-    txStatus  = MCAN_txBufCancellationStatus(baseAddr);
+    txStatus = MCAN_txBufCancellationStatus(baseAddr);
+    /* Only TXBTO=0, TXBCF=1 (Arbitration lost or frame transmission disturbed): the Tx buffer is
+     * freed without Tx confirmation as the frame was not sent. If TXBTO is set the frame was sent (TXBCF=0, or
+     * TXBCF=1 for a cancellation request that came too late): it is confirmed by Can_mcanProcessTx(), so
+     * freeing it here would lose the Tx confirmation. */
+    txStatus &= ~MCAN_getTxBufTransmissionStatus(baseAddr);
     txStatus &= canFDMsgRamConfig->txAddRequest;
     /* Only 32 Tx Mailboxes are supported by hw */
     while (txStatus != CAN_ZERO)
@@ -639,20 +644,47 @@ void Can_mcanCancelledMessagesReset(Can_ControllerObjType *canController, const 
     }
 }
 
-uint32 Can_writeGetFreeMsgObj(Can_ControllerObjType *canController, Can_MailboxObjTxType *canTxMessageObj)
+Std_ReturnType Can_writeGetFreeMsgObj(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *canController,
+                                      Can_MailboxObjTxType *canTxMessageObj, uint32 *messageBox)
 {
-    uint32                     messageBox = 0, rangeOnes = 0, rangeFreeBuffers = 0;
+    uint32                     baseAddr, rangeOnes, rangeFreeBuffers;
+    Std_ReturnType             status       = (Std_ReturnType)CAN_BUSY;
+    MCAN_TxFIFOStatus          txFifoStatus = {0U, 0U, 0U, 0U};
     Can_FdMsgRAMConfigObjType *canFDMsgRamConfig;
     canFDMsgRamConfig = &canController->canFDMsgRamConfig;
-    rangeOnes         = ONES(canTxMessageObj->higherBuffIdx, canTxMessageObj->lowerBuffIdx);
+    baseAddr          = canController->canControllerConfig_PC.CntrAddr;
 
-    rangeFreeBuffers = rangeOnes & (~(canFDMsgRamConfig->txAddRequest));
-    messageBox       = GET_LOWER_INDEX(rangeFreeBuffers);
-    return messageBox;
+    if (mailboxCfg->CanHwObjectCount > 1U)
+    {
+        /* Tx FIFO/Queue region: in both FIFO and Queue mode the hardware put index (TXFQS.TFQPI) is the slot.
+         * BUSY if the FIFO/Queue is full (put index invalid) or if that buffer has not yet been confirmed. */
+        MCAN_getTxFIFOQueStatus(baseAddr, &txFifoStatus);
+        if ((txFifoStatus.fifoFull == 0U) &&
+            (0U == (canFDMsgRamConfig->txAddRequest & ((uint32)1U << txFifoStatus.putIdx))))
+        {
+            *messageBox = txFifoStatus.putIdx;
+            status      = E_OK;
+        }
+    }
+    else
+    {
+        /* Dedicated Tx buffer: its own buffer index, BUSY if still pending in driver or hardware */
+        rangeOnes        = ONES(canTxMessageObj->higherBuffIdx, canTxMessageObj->lowerBuffIdx);
+        rangeFreeBuffers = rangeOnes & (~(canFDMsgRamConfig->txAddRequest));
+        if (rangeFreeBuffers != 0U)
+        {
+            *messageBox = GET_LOWER_INDEX(rangeFreeBuffers);
+            if (0U == (MCAN_getTxBufReqPend(baseAddr) & ((uint32)1U << *messageBox)))
+            {
+                status = E_OK;
+            }
+        }
+    }
+    return status;
 }
 
 Std_ReturnType Can_mcanWriteTxMailbox(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *controllerObj,
-                                      uint32 messageBox, const Can_PduType *pduInfo)
+                                      uint32 messageBox, const Can_PduType *pduInfo, Can_HwHandleType hth)
 {
     uint32            loopCnt, baseAddr;
     uint32            memType;
@@ -718,8 +750,18 @@ Std_ReturnType Can_mcanWriteTxMailbox(const Can_MailboxType *mailboxCfg, Can_Con
         {
             elem.data[loopCnt] = mailboxCfg->CanFdPaddingValue;
         }
-        memType       = (uint32)MCAN_MEM_TYPE_BUF;
+        /* FIFO/Queue region mailbox is written at the hardware put index, dedicated buffer at its own index */
+        if (mailboxCfg->CanHwObjectCount > 1U)
+        {
+            memType = (uint32)MCAN_MEM_TYPE_FIFO;
+        }
+        else
+        {
+            memType = (uint32)MCAN_MEM_TYPE_BUF;
+        }
         canMessageBox = MCAN_writeMsgRam(baseAddr, memType, messageBox, &elem);
+        /* The put index selects the slot, so record the owning HTH for Tx confirmation / cancellation */
+        controllerObj->canFDMsgRamConfig.txMbMapping[canMessageBox]     = hth;
         controllerObj->canFDMsgRamConfig.txPduIdMapping[canMessageBox]  = (Can_HwHandleType)(pduInfo->swPduHandle);
         controllerObj->canFDMsgRamConfig.txAddRequest                  |= (uint32)1 << canMessageBox;
         (void)MCAN_txBufAddReq(baseAddr, canMessageBox);
@@ -913,14 +955,20 @@ void Can_mcanMsgRAMConfigInit(Can_FdMsgRAMConfigObjType *canFDMsgRamConfig)
     canFDMsgRamConfig->extFilterNum = (uint8)0U;
 
     /* Initialize Message RAM configuration parameters */
-    canFDMsgRamConfig->configParams.flssa                = 0U;
-    canFDMsgRamConfig->configParams.lss                  = 0U;
-    canFDMsgRamConfig->configParams.flesa                = 0U;
-    canFDMsgRamConfig->configParams.lse                  = 0U;
-    canFDMsgRamConfig->configParams.txStartAddr          = 0U;
-    canFDMsgRamConfig->configParams.txBufNum             = 0U;
-    canFDMsgRamConfig->configParams.txFIFOSize           = 0U;
-    canFDMsgRamConfig->configParams.txBufMode            = 1U;
+    canFDMsgRamConfig->configParams.flssa       = 0U;
+    canFDMsgRamConfig->configParams.lss         = 0U;
+    canFDMsgRamConfig->configParams.flesa       = 0U;
+    canFDMsgRamConfig->configParams.lse         = 0U;
+    canFDMsgRamConfig->configParams.txStartAddr = 0U;
+    canFDMsgRamConfig->configParams.txBufNum    = 0U;
+    canFDMsgRamConfig->configParams.txFIFOSize  = 0U;
+#if (CAN_MULTIPLEXED_TRANSMISSION_ENABLE == STD_ON)
+    /* Tx Queue: pending frames are sent lowest CAN ID first (default) */
+    canFDMsgRamConfig->configParams.txBufMode = 1U;
+#else
+    /* Tx FIFO: pending frames are sent in the order they were written */
+    canFDMsgRamConfig->configParams.txBufMode = 0U;
+#endif
     canFDMsgRamConfig->configParams.txBufElemSize        = (uint32)MCAN_ELEM_SIZE_64BYTES;
     canFDMsgRamConfig->configParams.txEventFIFOStartAddr = 0U;
     canFDMsgRamConfig->configParams.txEventFIFOSize      = 0U;
@@ -1857,7 +1905,11 @@ void Can_mcanProcessTx(Can_ControllerObjType *canController, const Can_MailboxOb
 
     baseAddr = canController->canControllerConfig_PC.CntrAddr;
 
-    txStatus  = MCAN_getTxBufTransmissionStatus(baseAddr);
+    txStatus = MCAN_getTxBufTransmissionStatus(baseAddr);
+    /* TXBTO=1 is confirmed whatever TXBCF is (sent normally, or sent despite a cancellation request). A buffer with
+     * a new add request (TXBAR) or a request still pending (TXBRP) already holds a new frame, so its TXBTO bit may
+     * be from the previous frame and must not be confirmed for the new one. */
+    txStatus &= ~(HW_RD_REG32(baseAddr + MCAN_TXBAR) | MCAN_getTxBufReqPend(baseAddr));
     txStatus &= ((canFDMsgRamConfig->txInterruptMask ^ Interrupt_Mask) & canFDMsgRamConfig->txAddRequest);
     /* Only 32 Tx Mailboxes are supported by hw */
     while (txStatus != CAN_ZERO)

@@ -1304,6 +1304,19 @@ This container contains the parameters related each CAN Driver Unit.
 | **Max-value** | 65.535 |
 | **Min-value** | 0.001 |
 
+###### CanMultiplexedTransmission
+
+| Item ||
+|--------|---------------|
+| **Name** | CanMultiplexedTransmission |
+| **Description** | Specifies if multiplexed transmission shall be supported.ON or OFF |
+| **Origin** | AUTOSAR_ECUC |
+| **Post-Build-Variant-Value** | false |
+| **Value-Configuration-Class** | -- |
+| Post-Build-Time | VARIANT-POST-BUILD |
+| Pre-Compile-Time | VARIANT-PRE-COMPILE |
+| **Default-value** | false |
+
 ###### CanSetBaudrateApi
 
 | Item ||

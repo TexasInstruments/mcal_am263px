@@ -76,7 +76,9 @@
 /* ========================================================================== */
 
 #define GPIO_PIN_NUMBER 96 /* GPIOGH_120 */
-#ifdef AM261X_ZNC_PACKAGE
+#ifdef AM261X_ZEJ_PACKAGE
+#define GPIO_PIN_ID 9 /* Pin ID of GPIO96 (PIN_J14) in the ZEJ package config */
+#elif defined(AM261X_ZNC_PACKAGE)
 #define GPIO_PIN_ID 235 /* Pin ID of GPIO96 (PIN_L17) in the ZNC package config */
 #else
 #define GPIO_PIN_ID 181 /* Pin ID of GPIO96 (PIN_J17) in the ZCZ package config */

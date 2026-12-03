@@ -244,10 +244,10 @@ Std_ReturnType Can_hwUnitSleep(Can_ControllerObjType *controllerObj)
 }
 
 Std_ReturnType Can_writeTxMailbox(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *controllerObj,
-                                  uint32 messageBox, const Can_PduType *PduInfo)
+                                  uint32 messageBox, const Can_PduType *PduInfo, Can_HwHandleType hth)
 {
     Std_ReturnType status;
-    status = Can_mcanWriteTxMailbox(mailboxCfg, controllerObj, messageBox, PduInfo);
+    status = Can_mcanWriteTxMailbox(mailboxCfg, controllerObj, messageBox, PduInfo, hth);
     return status;
 }
 

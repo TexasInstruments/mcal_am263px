@@ -37,7 +37,11 @@ ifeq ($(PLATFORM),$(filter $(PLATFORM), am261))
   ifeq ($(PACKAGE),ZNC)
     PACKAGE = ZNC
   else
-    PACKAGE = ZCZ
+    ifeq ($(PACKAGE),ZEJ)
+      PACKAGE = ZEJ
+    else
+      PACKAGE = ZCZ
+    endif
   endif
 endif
 

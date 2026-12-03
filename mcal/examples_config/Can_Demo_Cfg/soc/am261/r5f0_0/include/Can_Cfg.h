@@ -133,7 +133,7 @@ extern "C" {
 /*!< Enable/Disable Can_TestLoopBackModeEnable() */
 #define CAN_WAKEUP_FUNCTIONALITY_API        (STD_OFF)
 /*!< Enable/Disable Can_CheckWakeup() */
-#define CAN_MULTIPLEXED_TRANSMISSION_ENABLE (STD_OFF)
+#define CAN_MULTIPLEXED_TRANSMISSION_ENABLE (STD_ON)
 /*!< Enable/Disable Multiplexed Transmission */
 #define CAN_TRIGGER_TRANSMIT_ENABLE (STD_OFF)
 /*!< Enable/Disable CanIf_TriggerTransmit */

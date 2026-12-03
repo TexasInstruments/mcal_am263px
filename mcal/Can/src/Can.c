@@ -723,17 +723,20 @@ static boolean Can_CheckWriteDetInternal(const Can_PduType *PduInfo, const Can_D
 static Std_ReturnType Can_Write_Internal(uint8 MsgCntrlr, Can_HwHandleType HwHandle, Can_HwHandleType Hth,
                                          const Can_PduType *PduInfo)
 {
-    uint32         messageBox;
-    Std_ReturnType status = E_OK;
+    uint32         messageBox = 0U;
+    Std_ReturnType status;
 
     Can_DriverObj.canController[MsgCntrlr].canBusOffRecoveryStatus = (boolean)FALSE;
     /* Enter Critical Section */
     SchM_Enter_Can_CAN_EXCLUSIVE_AREA_0();
-    messageBox =
-        Can_writeGetFreeMsgObj(&Can_DriverObj.canController[MsgCntrlr], &Can_DriverObj.canTxMessageObj[HwHandle]);
-
-    status = Can_writeTxMailbox(&Can_DriverObj.canMailbox[Hth].mailBoxConfig, &Can_DriverObj.canController[MsgCntrlr],
-                                messageBox, PduInfo);
+    status =
+        Can_writeGetFreeMsgObj(&Can_DriverObj.canMailbox[Hth].mailBoxConfig, &Can_DriverObj.canController[MsgCntrlr],
+                               &Can_DriverObj.canTxMessageObj[HwHandle], &messageBox);
+    if (status == E_OK)
+    {
+        status = Can_writeTxMailbox(&Can_DriverObj.canMailbox[Hth].mailBoxConfig,
+                                    &Can_DriverObj.canController[MsgCntrlr], messageBox, PduInfo, Hth);
+    }
     if (status == E_OK)
     {
         /* Decreases the Hardware Object Count. */

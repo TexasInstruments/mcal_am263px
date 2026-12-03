@@ -4,6 +4,9 @@ PORT_CFG_BASE=$(PORT_DEMO_CFG_PATH)/soc/$(SOC)/$(CORE)
 ifeq ($(SOC)/$(PACKAGE),am261/ZNC)
   PORT_CFG_BASE=$(PORT_DEMO_CFG_PATH)/soc/am261/tresos_znc/output
 endif
+ifeq ($(SOC)/$(PACKAGE),am261/ZEJ)
+  PORT_CFG_BASE=$(PORT_DEMO_CFG_PATH)/soc/am261/tresos_zej/output
+endif
 
 SRCDIR += $(PORT_CFG_BASE)/src
 INCDIR += $(PORT_CFG_BASE)/include

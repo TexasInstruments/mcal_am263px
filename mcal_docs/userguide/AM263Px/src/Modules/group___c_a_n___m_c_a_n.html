@@ -313,12 +313,12 @@
 <td><p><strong><a class="reference internal" href="#function-can-mcancancelledmessagesreset"><span class="std std-ref">Can_mcanCancelledMessagesReset</span></a></strong>(<a class="reference internal" href="../Classes/struct_can___controller_obj_type.html"><span class="std std-doc">Can_ControllerObjType</span></a> * canController, const <a class="reference internal" href="../Classes/struct_can___mailbox_obj_type.html"><span class="std std-doc">Can_MailboxObjType</span></a> * canMailbox, <a class="reference internal" href="../Classes/struct_can___mailbox_obj_tx_type.html"><span class="std std-doc">Can_MailboxObjTxType</span></a> * canTxMessageObj)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>uint32</p></td>
-<td><p><strong><a class="reference internal" href="#function-can-writegetfreemsgobj"><span class="std std-ref">Can_writeGetFreeMsgObj</span></a></strong>(<a class="reference internal" href="../Classes/struct_can___controller_obj_type.html"><span class="std std-doc">Can_ControllerObjType</span></a> * canController, <a class="reference internal" href="../Classes/struct_can___mailbox_obj_tx_type.html"><span class="std std-doc">Can_MailboxObjTxType</span></a> * canTxMessageObj)</p></td>
+<tr class="row-even"><td><p>Std_ReturnType</p></td>
+<td><p><strong><a class="reference internal" href="#function-can-writegetfreemsgobj"><span class="std std-ref">Can_writeGetFreeMsgObj</span></a></strong>(const <a class="reference internal" href="../Classes/struct_can___mailbox_type.html"><span class="std std-doc">Can_MailboxType</span></a> * mailboxCfg, <a class="reference internal" href="../Classes/struct_can___controller_obj_type.html"><span class="std std-doc">Can_ControllerObjType</span></a> * canController, <a class="reference internal" href="../Classes/struct_can___mailbox_obj_tx_type.html"><span class="std std-doc">Can_MailboxObjTxType</span></a> * canTxMessageObj, uint32 * messageBox)</p></td>
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_ReturnType</p></td>
-<td><p><strong><a class="reference internal" href="#function-can-mcanwritetxmailbox"><span class="std std-ref">Can_mcanWriteTxMailbox</span></a></strong>(const <a class="reference internal" href="../Classes/struct_can___mailbox_type.html"><span class="std std-doc">Can_MailboxType</span></a> * mailboxCfg, <a class="reference internal" href="../Classes/struct_can___controller_obj_type.html"><span class="std std-doc">Can_ControllerObjType</span></a> * controllerObj, uint32 messageBox, const Can_PduType * pduInfo)</p></td>
+<td><p><strong><a class="reference internal" href="#function-can-mcanwritetxmailbox"><span class="std std-ref">Can_mcanWriteTxMailbox</span></a></strong>(const <a class="reference internal" href="../Classes/struct_can___mailbox_type.html"><span class="std std-doc">Can_MailboxType</span></a> * mailboxCfg, <a class="reference internal" href="../Classes/struct_can___controller_obj_type.html"><span class="std std-doc">Can_ControllerObjType</span></a> * controllerObj, uint32 messageBox, const Can_PduType * pduInfo, Can_HwHandleType hth)</p></td>
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p>Can_ErrorStateType</p></td>
@@ -634,9 +634,11 @@ Checks the initialization of Message RAM done or not.</p>
 </section>
 <section id="function-can-writegetfreemsgobj">
 <h3>function Can_writeGetFreeMsgObj<a class="headerlink" href="#function-can-writegetfreemsgobj" title="Link to this heading"></a></h3>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">Can_writeGetFreeMsgObj</span><span class="p">(</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">Can_writeGetFreeMsgObj</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Can_MailboxType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mailboxCfg</span><span class="p">,</span>
 <span class="w">    </span><span class="n">Can_ControllerObjType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">canController</span><span class="p">,</span>
-<span class="w">    </span><span class="n">Can_MailboxObjTxType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">canTxMessageObj</span>
+<span class="w">    </span><span class="n">Can_MailboxObjTxType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">canTxMessageObj</span><span class="p">,</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">messageBox</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -647,7 +649,8 @@ Checks the initialization of Message RAM done or not.</p>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Can_MailboxType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mailboxCfg</span><span class="p">,</span>
 <span class="w">    </span><span class="n">Can_ControllerObjType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">controllerObj</span><span class="p">,</span>
 <span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">messageBox</span><span class="p">,</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Can_PduType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pduInfo</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Can_PduType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pduInfo</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Can_HwHandleType</span><span class="w"> </span><span class="n">hth</span>
 <span class="p">)</span>
 </pre></div>
 </div>

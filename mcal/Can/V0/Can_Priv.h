@@ -246,7 +246,7 @@ Std_ReturnType Can_hwUnitSleep(Can_ControllerObjType *controllerObj);
 void           Can_mcanWkUp(Can_ControllerObjType *controllerObj);
 
 Std_ReturnType Can_writeTxMailbox(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *controllerObj,
-                                  uint32 messageBox, const Can_PduType *PduInfo);
+                                  uint32 messageBox, const Can_PduType *PduInfo, Can_HwHandleType hth);
 
 void Can_hwUnitDisableInterrupts(Can_ControllerObjType *controllerObj);
 
@@ -285,10 +285,11 @@ void Can_mcanCancelledMessagesReset(Can_ControllerObjType *canController, const 
 void Can_mcanSetUpTxMailbox(Can_FdMsgRAMConfigObjType *msgRamConfig, const Can_MailboxType *mailboxCfg,
                             Can_ControllerObjType *canController, Can_MailboxObjTxType *canTxMessageObj, uint32 htrh);
 
-uint32 Can_writeGetFreeMsgObj(Can_ControllerObjType *canController, Can_MailboxObjTxType *canTxMessageObj);
+Std_ReturnType Can_writeGetFreeMsgObj(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *canController,
+                                      Can_MailboxObjTxType *canTxMessageObj, uint32 *messageBox);
 
 Std_ReturnType Can_mcanWriteTxMailbox(const Can_MailboxType *mailboxCfg, Can_ControllerObjType *controllerObj,
-                                      uint32 messageBox, const Can_PduType *pduInfo);
+                                      uint32 messageBox, const Can_PduType *pduInfo, Can_HwHandleType hth);
 
 void Can_mcanSetBaudrate(const Can_ControllerType_PC *canControllerCfg_PC, const Can_BaudConfigType *setBaud);
 

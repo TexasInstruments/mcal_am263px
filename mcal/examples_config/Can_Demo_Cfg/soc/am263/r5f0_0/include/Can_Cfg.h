@@ -138,7 +138,7 @@ extern "C" {
 /** \brief Enable/Disable Can_CheckWakeup */
 #define CAN_WAKEUP_FUNCTIONALITY_API        (STD_OFF)
 /** \brief Enable/Disable Multiplexed Transmission */
-#define CAN_MULTIPLEXED_TRANSMISSION_ENABLE (STD_OFF)
+#define CAN_MULTIPLEXED_TRANSMISSION_ENABLE (STD_ON)
 /** \brief Enable/Disable CanIf_TriggerTransmit */
 #define CAN_TRIGGER_TRANSMIT_ENABLE (STD_OFF)
 /** \brief Enable/Disable Can_MainFunction_Write */

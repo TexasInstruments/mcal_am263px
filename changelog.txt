@@ -1,3 +1,143 @@
+commit 50acb21e35af75345f2d20399995df608cdbf825
+Author: Akash <a-verma3@ti.com>
+Date:   Tue Oct 6 16:54:30 2026 +0530
+
+    am261x: port: Added Plugin for port for platform am261, package ZEJ .
+    
+    Fixes: MCAL-42004
+    
+    Signed-off-by: Akash Verma
+
+ build/Rules.make                                   |     6 +-
+ build/amdc/makefile                                |     2 +
+ build/arxml_gen/makefile                           |     2 +
+ build/ccs_makefile                                 |     2 +
+ build/ebtresos/makefile                            |     8 +-
+ build/ebtresos/makefile.mk                         |     5 +
+ build/makerules/rules_r5f.mk                       |     3 +
+ build/signing/makefile                             |     6 +
+ mcal/examples/Port/Makefile                        |     4 +
+ .../Port/soc/am261/r5f0_0/PortApp_Startup.h        |     4 +-
+ .../am261_zej/makefile_ccs_bootimage_gen           |   130 +
+ .../ti-arm-clang/am261_zej/makefile_projectspec    |    42 +
+ .../am261_zej/port_app_zej.projectspec             |   185 +
+ .../soc/am261/tresos_zej/.prefs/pref_general.xdm   |    91 +
+ .../Port_Demo_Cfg/soc/am261/tresos_zej/.project    |    13 +
+ .../soc/am261/tresos_zej/config/Port.xdm           |  2387 ++++
+ .../soc/am261/tresos_zej/output/include/Port_Cfg.h |   900 ++
+ .../soc/am261/tresos_zej/output/src/Port_Cfg.c     |     4 +
+ .../soc/am261/tresos_zej/output/src/Port_PBcfg.c   |   897 ++
+ .../am261/tresos_zej/output/swcd/Port_Bswmd.arxml  |  1755 +++
+ mcal/examples_config/Port_Demo_Cfg/srcs.mk         |     3 +
+ mcal/examples_config/Port_Demo_Cfg/srcs_port.mk    |     3 +
+ mcal/include/hw/am261/hw_ctrl_core.h               |   198 +
+ .../AM261x/Port_TI_AM261x_ZEJ/META-INF/MANIFEST.MF |    14 +
+ .../config/Port_AM261x_NonEB.xdm                   |  3612 ++++++
+ .../config/Port_AM261x_ZEJ.arxml                   | 12290 +++++++++++++++++++
+ .../Port_TI_AM261x_ZEJ/config/Port_AM261x_ZEJ.xdm  |   848 ++
+ .../Port_TI_AM261x_ZEJ/config_ext/Port_Rec.xdm     |  2494 ++++
+ .../Port_TI_AM261x_ZEJ/generate/include/Port_Cfg.h |   972 ++
+ .../Port_TI_AM261x_ZEJ/generate/src/Port_Cfg.c     |   330 +
+ .../Port_TI_AM261x_ZEJ/generate/src/Port_PBcfg.c   |   330 +
+ .../generate_swcd/swcd/Port_Bswmd.arxml            |  1926 +++
+ .../plugins/AM261x/Port_TI_AM261x_ZEJ/plugin.xml   |   133 +
+ .../resources/AM261x_Port_ZEJ.properties           |  1102 ++
+ release_notes.md                                   |     6 +
+ 35 files changed, 30704 insertions(+), 3 deletions(-)
+
+commit 595a607962c7dde303816141f309ca45458ff6ea
+Author: Swathi G Bhat <s-bhat2@ti.com>
+Date:   Wed Dec 2 11:36:50 2026 +0530
+
+    all: Can: Updated CanMultiplexedTransmission default value to false
+    
+    Fixes: MCAL-42338
+    
+    Signed-off-by: Swathi G Bhat
+
+ mcal_config/plugins/AM261x/Can_TI_AM261x/config/Can.arxml   | 2 +-
+ mcal_config/plugins/AM261x/Can_TI_AM261x/config/Can.xdm     | 2 +-
+ mcal_config/plugins/AM263Px/Can_TI_AM263Px/config/Can.arxml | 2 +-
+ mcal_config/plugins/AM263Px/Can_TI_AM263Px/config/Can.xdm   | 2 +-
+ mcal_config/plugins/AM263x/Can_TI_AM263x/config/Can.arxml   | 2 +-
+ mcal_config/plugins/AM263x/Can_TI_AM263x/config/Can.xdm     | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+commit 3e3b067be6d847221accf0abcc5078b43de2b601
+Author: Akash <a-verma3@ti.com>
+Date:   Wed Oct 21 14:40:40 2026 +0530
+
+    all: CAN: Fix to support both FIFO and Queue mode via txbufmode.
+    
+    - Added the Macro : CAN_MULTIPLEXED_TRANSMISSION_ENABLE to choose txbufmode to switch fifo/queue mode.
+    
+    - Added a testcase to verify the priority order(Queue) and write order(FIFO) transmission.
+    
+    Fixes: MCAL-42338
+    
+    Signed-off-by: Akash Verma
+
+ build/amdc/output/AM261x/Can.csv                   |   1 -
+ build/amdc/output/AM263Px/Can.csv                  |   1 -
+ build/amdc/output/AM263x/Can.csv                   |   1 -
+ mcal/Can/V0/Can_Mcan.c                             |  88 ++++--
+ mcal/Can/V0/Can_Priv.c                             |   4 +-
+ mcal/Can/V0/Can_Priv.h                             |   7 +-
+ mcal/Can/V0/mcan.c                                 |  11 +
+ mcal/Can/V0/mcan.h                                 |  12 +
+ mcal/Can/src/Can.c                                 |  17 +-
+ .../soc/am261/r5f0_0/include/Can_Cfg.h             |   2 +-
+ .../Can_Demo_Cfg/soc/am261/tresos/config/Can.xdm   |   2 +-
+ .../soc/am263/r5f0_0/include/Can_Cfg.h             |   2 +-
+ .../Can_Demo_Cfg/soc/am263/tresos/config/Can.xdm   |   2 +-
+ .../soc/am263px/r5f0_0/include/Can_Cfg.h           |   2 +-
+ .../Can_Demo_Cfg/soc/am263px/tresos/config/Can.xdm |   2 +-
+ .../plugins/AM261x/Can_TI_AM261x/config/Can.arxml  |   4 +-
+ .../plugins/AM261x/Can_TI_AM261x/config/Can.xdm    |   6 +-
+ .../AM261x/Can_TI_AM261x/config_ext/Can_Rec.xdm    |   2 +-
+ .../AM263Px/Can_TI_AM263Px/config/Can.arxml        |   4 +-
+ .../plugins/AM263Px/Can_TI_AM263Px/config/Can.xdm  |   6 +-
+ .../AM263Px/Can_TI_AM263Px/config_ext/Can_Rec.xdm  |   2 +-
+ .../plugins/AM263x/Can_TI_AM263x/config/Can.arxml  |   4 +-
+ .../plugins/AM263x/Can_TI_AM263x/config/Can.xdm    |   6 +-
+ .../AM263x/Can_TI_AM263x/config_ext/Can_Rec.xdm    |   2 +-
+ mcal_test/can_test/build/makefile                  |  46 +--
+ mcal_test/can_test/testInput/canTestCases.h        |  69 +++++
+ mcal_test/can_test/testLib/canTest.h               |   4 +
+ mcal_test/can_test/testLib/canTestMainTestCase.c   | 254 +++++++++++++++++
+ .../config_1/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_2/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_3/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_4/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_5/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_7/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_8/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_9/tresos/output/include/Can_Cfg.h       | 255 +++++++++++++++++
+ .../config_92/tresos/output/include/Can_Cfg.h      |   2 +-
+ .../config_94/tresos/output/include/Can_Cfg.h      |   2 +-
+ .../config_1/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_2/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_3/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_4/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_5/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_6/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_7/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_8/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_9/tresos/output/include/Can_Cfg.h       | 289 +++++++++++++++++++
+ .../config_92/tresos/output/include/Can_Cfg.h      |   2 +-
+ .../config_94/tresos/output/include/Can_Cfg.h      |   2 +-
+ .../config_1/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_2/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_3/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_4/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_5/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_7/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_8/tresos/output/include/Can_Cfg.h       |   2 +-
+ .../config_9/tresos/output/include/Can_Cfg.h       | 309 +++++++++++++++++++++
+ .../config_92/tresos/output/include/Can_Cfg.h      |   2 +-
+ .../config_94/tresos/output/include/Can_Cfg.h      |   2 +-
+ 59 files changed, 1355 insertions(+), 117 deletions(-)
+
 commit f5cbc45cfe4278d8aeeb51b349640de3d10723ee
 Author: Swathi G Bhat <s-bhat2@ti.com>
 Date:   Sun Nov 8 21:12:22 2026 +0530

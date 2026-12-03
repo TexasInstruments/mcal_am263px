@@ -1,6 +1,6 @@
 # Introduction
 
-This is the release note for MCAL AM26xx 26.02.00 done on 02-Dec-2026.
+This is the release note for MCAL AM26xx 26.02.00 done on 04-Dec-2026.
 The MCAL package consists of MCAL Driver & Applications for AM26xx family of devices. The MCAL modules are compliant to AUTOSAR specification versioned **4.3.1**.
 Note: This release note describes the changes from previously released version. For details on previous release notes, refer `${MCAL_INSTALL_PATH}/relnotes_archive` folder.
 
@@ -41,6 +41,11 @@ This document details about the supported driver, installation, dependencies, bu
       <td>Added AM261x ZNC package support for PORT</td>
       <td>PORT</td>
       <td>AM261x ZNC package support added. Refer User-guide for details</td>
+    </tr>
+    <tr>
+      <td>Added AM261x ZEJ package support for PORT</td>
+      <td>PORT</td>
+      <td>AM261x ZEJ package support added. Refer User-guide for details</td>
     </tr>
   </tbody>
 </table>
@@ -174,6 +179,7 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
 | AM261x  | AM261x ZCZ (am261x-som) - default |                         |             |               |
 |         +-----------------------------------+                         |             |               |
 |         | AM261x ZNC (PACKAGE=ZNC)          |                         |             |               |
+|         | AM261x ZEJ (PACKAGE=ZEJ)          |                         |             |               |
 +---------+-----------------------------------+-------------------------+-------------+---------------+
 ```
 

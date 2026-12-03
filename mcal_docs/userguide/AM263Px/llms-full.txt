@@ -4388,6 +4388,19 @@ This container contains the parameters related each CAN Driver Unit.
 | **Max-value** | 65.535 |
 | **Min-value** | 0.001 |
 
+###### CanMultiplexedTransmission
+
+| Item ||
+|--------|---------------|
+| **Name** | CanMultiplexedTransmission |
+| **Description** | Specifies if multiplexed transmission shall be supported.ON or OFF |
+| **Origin** | AUTOSAR_ECUC |
+| **Post-Build-Variant-Value** | false |
+| **Value-Configuration-Class** | -- |
+| Post-Build-Time | VARIANT-POST-BUILD |
+| Pre-Compile-Time | VARIANT-PRE-COMPILE |
+| **Default-value** | false |
+
 ###### CanSetBaudrateApi
 
 | Item ||
@@ -14508,7 +14521,7 @@ Will be updated in future release
 
 | Modules   | .text  |  .data  |  .bss  |
 | ------------ | ----------| -------- | ---------- |
-| can   | 9564    | 1    | 20000    |
+| can   | 9760    | 1    | 20000    |
  
 ### CMPSS
 
@@ -39985,8 +39998,8 @@ title: CAN MCAN Driver Implementation
 | Std_ReturnType | **[Can_mcanTestLoopBackModeEnable](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcantestloopbackmodeenable)**(uint32 baseAddr, uint8 mode)|  |
 | Std_ReturnType | **[Can_mcanTestLoopBackModeDisable](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcantestloopbackmodedisable)**(uint32 baseAddr, uint8 mode)|  |
 | void | **[Can_mcanCancelledMessagesReset](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcancancelledmessagesreset)**([Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController, const [Can_MailboxObjType](../Classes/struct_can___mailbox_obj_type.md) * canMailbox, [Can_MailboxObjTxType](../Classes/struct_can___mailbox_obj_tx_type.md) * canTxMessageObj)|  |
-| uint32 | **[Can_writeGetFreeMsgObj](../Modules/group___c_a_n___m_c_a_n.md#function-can_writegetfreemsgobj)**([Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController, [Can_MailboxObjTxType](../Classes/struct_can___mailbox_obj_tx_type.md) * canTxMessageObj)|  |
-| Std_ReturnType | **[Can_mcanWriteTxMailbox](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcanwritetxmailbox)**(const [Can_MailboxType](../Classes/struct_can___mailbox_type.md) * mailboxCfg, [Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * controllerObj, uint32 messageBox, const Can_PduType * pduInfo)|  |
+| Std_ReturnType | **[Can_writeGetFreeMsgObj](../Modules/group___c_a_n___m_c_a_n.md#function-can_writegetfreemsgobj)**(const [Can_MailboxType](../Classes/struct_can___mailbox_type.md) * mailboxCfg, [Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController, [Can_MailboxObjTxType](../Classes/struct_can___mailbox_obj_tx_type.md) * canTxMessageObj, uint32 * messageBox)|  |
+| Std_ReturnType | **[Can_mcanWriteTxMailbox](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcanwritetxmailbox)**(const [Can_MailboxType](../Classes/struct_can___mailbox_type.md) * mailboxCfg, [Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * controllerObj, uint32 messageBox, const Can_PduType * pduInfo, Can_HwHandleType hth)|  |
 | Can_ErrorStateType | **[Can_mcanGetProtocolStatus](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcangetprotocolstatus)**(const [Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController)| This function will check the Protocol Status register to get the error status.  |
 | void | **[Can_mcanSetUpMbxList](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcansetupmbxlist)**([Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController, const [Can_MailboxObjType](../Classes/struct_can___mailbox_obj_type.md) * canMailbox, uint32 maxMbCnt)|  |
 | void | **[Can_mcanSetUpTxMailbox](../Modules/group___c_a_n___m_c_a_n.md#function-can_mcansetuptxmailbox)**([Can_FdMsgRAMConfigObjType](../Classes/struct_can___fd_msg_r_a_m_config_obj_type.md) * msgRamConfig, const [Can_MailboxType](../Classes/struct_can___mailbox_type.md) * mailboxCfg, [Can_ControllerObjType](../Classes/struct_can___controller_obj_type.md) * canController, [Can_MailboxObjTxType](../Classes/struct_can___mailbox_obj_tx_type.md) * canTxMessageObj, uint32 htrh)|  |
@@ -40260,9 +40273,11 @@ void Can_mcanCancelledMessagesReset(
 ### function Can_writeGetFreeMsgObj
 
 ```
-uint32 Can_writeGetFreeMsgObj(
+Std_ReturnType Can_writeGetFreeMsgObj(
+    const Can_MailboxType * mailboxCfg,
     Can_ControllerObjType * canController,
-    Can_MailboxObjTxType * canTxMessageObj
+    Can_MailboxObjTxType * canTxMessageObj,
+    uint32 * messageBox
 )
 ```
 
@@ -40273,7 +40288,8 @@ Std_ReturnType Can_mcanWriteTxMailbox(
     const Can_MailboxType * mailboxCfg,
     Can_ControllerObjType * controllerObj,
     uint32 messageBox,
-    const Can_PduType * pduInfo
+    const Can_PduType * pduInfo,
+    Can_HwHandleType hth
 )
 ```
 

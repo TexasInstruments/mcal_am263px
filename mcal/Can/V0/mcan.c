@@ -525,6 +525,17 @@ uint32 MCAN_writeMsgRam(uint32 baseAddr, uint32 memType, uint32 bufNum, const MC
     return idx;
 }
 
+void MCAN_getTxFIFOQueStatus(uint32 baseAddr, MCAN_TxFIFOStatus *txStatus)
+{
+    uint32 regVal;
+
+    regVal             = HW_RD_REG32(baseAddr + MCAN_TXFQS);
+    txStatus->freeLvl  = HW_GET_FIELD(regVal, MCAN_TXFQS_TFFL);
+    txStatus->getIdx   = HW_GET_FIELD(regVal, MCAN_TXFQS_TFGI);
+    txStatus->putIdx   = HW_GET_FIELD(regVal, MCAN_TXFQS_TFQPI);
+    txStatus->fifoFull = HW_GET_FIELD(regVal, MCAN_TXFQS_TFQF);
+}
+
 sint32 MCAN_txBufAddReq(uint32 baseAddr, uint32 bufNum)
 {
     sint32 status;
