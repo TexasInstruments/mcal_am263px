@@ -2798,7 +2798,7 @@ FUNC(void, CDD_PWM_CODE) Cdd_Pwm_ChannelNotificationISR_epwm(Cdd_Pwm_ChannelType
     Cdd_Pwm_ChObjType *chObj = &Cdd_Pwm_ChObj[ChannelNumber];
 
     /* Call Notification */
-    if (NULL_PTR != (void *)chObj->notificationHandler)
+    if (NULL_PTR != chObj->notificationHandler)
     {
         pwmNotification = chObj->notificationHandler;
         pwmNotification();
@@ -2834,7 +2834,7 @@ FUNC(void, CDD_PWM_CODE) Cdd_Pwm_ChannelNotificationTzISR(Cdd_Pwm_ChannelType Ch
     statusINT = EPWM_getTripZoneFlagStatus(baseAddr);
 
     /* Call Notification */
-    if (NULL_PTR != (void *)chObj->notificationTzHandler)
+    if (NULL_PTR != chObj->notificationTzHandler)
     {
         pwmTzNotification = chObj->notificationTzHandler;
         pwmTzNotification();

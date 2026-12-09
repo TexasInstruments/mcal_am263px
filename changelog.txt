@@ -1,3 +1,18 @@
+commit 07b6eba9faf0f8358c1186a52acaa91507e63428
+Author: Swathi G Bhat <s-bhat2@ti.com>
+Date:   Tue Dec 8 23:10:20 2026 +0530
+
+    all: Spi/Epwm: Fixing waivered issues
+    
+    Fixes: MCAL-44903
+    
+    Signed-off-by: Swathi G Bhat
+
+ mcal/Dma/src/Cdd_Dma.c      | 2 +-
+ mcal/Epwm/V0/Cdd_Pwm_Priv.c | 4 ++--
+ mcal/Spi/V0/Spi_Priv.c      | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
 commit 5b3b7e4a764bc3ed3251fc4a9437d4b7da06b9cf
 Author: Swathi G Bhat <s-bhat2@ti.com>
 Date:   Tue Dec 8 12:26:06 2026 +0530

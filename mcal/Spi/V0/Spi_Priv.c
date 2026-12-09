@@ -344,7 +344,7 @@ void Spi_cancelSequence(Spi_SeqObjType *seqObj)
 
         /* If all jobs of the sequence are removed, then notify
          * sequence end callback */
-        if ((0U == seqObj->numJobsPending) && (NULL_PTR != (void *)seqObj->seqCfg.Spi_SequenceEndNotification))
+        if ((0U == seqObj->numJobsPending) && (NULL_PTR != seqObj->seqCfg.Spi_SequenceEndNotification))
         {
             seqEndNotification = seqObj->seqCfg.Spi_SequenceEndNotification;
             seqEndNotification();
@@ -374,7 +374,7 @@ static void Spi_cancelSequence_conditions(Spi_SeqObjType *seqObj)
             jobObj->seqObj->numJobsPending--;
             jobObj->jobResult = SPI_JOB_OK;
             /* Notify Job end */
-            if (NULL_PTR != (void *)jobObj->jobCfg.Spi_JobEndNotification)
+            if (NULL_PTR != jobObj->jobCfg.Spi_JobEndNotification)
             {
                 jobEndNotification = jobObj->jobCfg.Spi_JobEndNotification;
                 jobEndNotification();

@@ -102,7 +102,7 @@ static boolean Cdd_Dma_InitDone = FALSE;
 
 #define CDD_DMA_START_SEC_VAR_INIT_32
 #include "Cdd_Dma_MemMap.h"
-uint32 Cdd_Dma_ChainingTcc[CDD_EDMA_NUM_DMACH][CDD_EDMA_NUM_DMACH] = {{0}};
+uint32 Cdd_Dma_ChainingTcc[CDD_EDMA_NUM_DMACH][CDD_EDMA_NUM_DMACH];
 #define CDD_DMA_STOP_SEC_VAR_INIT_32
 #include "Cdd_Dma_MemMap.h"
 
