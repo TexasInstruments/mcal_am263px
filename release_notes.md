@@ -1,6 +1,6 @@
 # Introduction
 
-This is the release note for MCAL AM26xx 26.02.00 done on 10-Dec-2026.
+This is the release note for MCAL AM26xx 26.02.00 done on 13-Dec-2026.
 The MCAL package consists of MCAL Driver & Applications for AM26xx family of devices. The MCAL modules are compliant to AUTOSAR specification versioned **4.3.1**.
 Note: This release note describes the changes from previously released version. For details on previous release notes, refer `${MCAL_INSTALL_PATH}/relnotes_archive` folder.
 
@@ -104,7 +104,7 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
 | Module     | Version  |
 +------------+----------+
 | ADC        | 10.02.03 |
-| CAN        | 10.03.02 |
+| CAN        | 10.04.02 |
 | CDD_CMPSS  | 01.00.04 |
 | CDD_FLC    | 01.00.04 |
 | CDD_DMA    | 10.02.02 |
@@ -112,17 +112,17 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
 | CDD_FSITX  | 10.03.02 |
 | CDD_I2C    | 11.00.03 |
 | CDD_IPC    | 10.02.03 |
-| CDD_PWM    | 10.02.02 |
+| CDD_PWM    | 10.03.03 |
 | CDD_UART   | 10.02.03 |
 | DIO        | 10.03.02 |
-| ETH        | 10.03.02 |
+| ETH        | 10.03.03 |
 | ETHTRCV    | 10.04.00 |
-| FLS        | 11.01.00 |
+| FLS        | 11.01.01 |
 | GPT        | 10.02.03 |
 | ICU        | 10.02.03 |
 | LIN        | 10.05.00 |
 | MCU        | 10.03.02 |
-| PORT       | 10.03.03 |
+| PORT       | 11.00.00 |
 | PWM        | 10.02.02 |
 | SPI        | 10.03.02 |
 | WDG        | 11.01.00 |

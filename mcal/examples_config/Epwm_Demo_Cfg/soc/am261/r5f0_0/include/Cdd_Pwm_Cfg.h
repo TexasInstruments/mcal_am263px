@@ -108,9 +108,9 @@ extern "C" {
 /** \brief Cdd_Pwm configuration Major Version */
 #define CDD_PWM_CFG_MAJOR_VERSION           (10U)
 /** \brief Cdd_Pwm configuration Minor Version */
-#define CDD_PWM_CFG_MINOR_VERSION           (2U)
+#define CDD_PWM_CFG_MINOR_VERSION           (3U)
 /** \brief Cdd_Pwm configuration Patch Version */
-#define CDD_PWM_CFG_PATCH_VERSION           (2U)
+#define CDD_PWM_CFG_PATCH_VERSION           (3U)
 /* @} */
 
 
