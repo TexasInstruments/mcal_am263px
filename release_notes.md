@@ -1,6 +1,6 @@
 # Introduction
 
-This is the release note for MCAL AM26xx 26.02.00 done on 13-Dec-2026.
+This is the release note for MCAL AM26xx 26.02.00 done on 15-Dec-2026.
 The MCAL package consists of MCAL Driver & Applications for AM26xx family of devices. The MCAL modules are compliant to AUTOSAR specification versioned **4.3.1**.
 Note: This release note describes the changes from previously released version. For details on previous release notes, refer `${MCAL_INSTALL_PATH}/relnotes_archive` folder.
 
@@ -14,7 +14,7 @@ This document details about the supported driver, installation, dependencies, bu
 ## Dependencies
 
 ### Tools and Compilers
-- Code Composer Studio: 21.0.1 or later
+- Code Composer Studio: 21.1.0
 - TI ARM CLANG Compiler Version: 5.1.1
 - Elektrobit Tresos Studio: 29.3 (EB\_Tresos\_ACG8.8.12\_Installer.zip). Please use link to request access to EB Tresos Studio and License: [Click Here][eb_tresos_download_label]
 
@@ -61,6 +61,11 @@ This document details about the supported driver, installation, dependencies, bu
     </tr>
   </thead>
   <tbody>
+  <tr>
+  <td>CAN</td>
+  <td>Added FIFO mode support through <code>CAN_MULTIPLEXED_TRANSMISSION_ENABLE</code> macro. This macro now actively controls transmission mode: <code>STD_OFF</code> = FIFO mode (new), <code>STD_ON</code> = Queue mode (previous behavior). Previously this macro existed but was unused—driver only supported Queue mode.</td>
+  <td>Regenerate CAN configuration files from SysConfig. Explicitly set <code>CAN_MULTIPLEXED_TRANSMISSION_ENABLE</code>: use <code>STD_OFF</code> for FIFO mode or <code>STD_ON</code> to maintain Queue mode behavior. The default is now <code>STD_OFF</code> (FIFO mode).</td>
+</tr>
   </tbody>
 </table>
 
@@ -206,6 +211,14 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
       <td>Rx FIFO size is now incremented once per mailbox instead of once per HW filter</td>
     </tr>
     <tr>
+      <td>MCAL-42338</td>
+      <td>AM26x MCAL CAN driver doesn't support FIFO mode</td>
+      <td>CAN</td>
+      <td>Minor</td>
+      <td>AM263x, AM263Px, AM261x</td>
+      <td>Both FIFO and Queue mode are now supported. Please refer compatibility section for more details.</td>
+    </tr>
+    <tr>
       <td>MCAL-43326</td>
       <td>Rx FIFO acknowledge index not wrapped in Can_mcanReadRxFIFO</td>
       <td>CAN</td>
@@ -220,6 +233,14 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
       <td>Major</td>
       <td>AM263x, AM263Px, AM261x</td>
       <td>Corrected the register bit mask to enable the intended functionality</td>
+    </tr>
+    <tr>
+      <td>MCAL-43184</td>
+      <td>AM261 PWM MCAL Loadmode Enum incorrect names</td>
+      <td>CDD PWM</td>
+      <td>Minor</td>
+      <td>AM263x, AM263Px, AM261x</td>
+      <td>The different load mode enum names were misleading in plugins, though the values remain same. The enum names are now updated.</td>
     </tr>
     <tr>
       <td>MCAL-41777</td>
@@ -307,6 +328,14 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
       <td>Minor</td>
       <td>AM263x, AM263Px, AM261x</td>
       <td>Safe IPC is supported but not tested.</td>
+    </tr>
+    <tr>
+      <td>MCAL-42396</td>
+      <td>Inconsistency of CanTimeoutDuration object between plugin and driver</td>
+      <td>CAN</td>
+      <td>Major</td>
+      <td>AM263x, AM263Px, AM261x</td>
+      <td>This issue mostly affects small delays. The fix shall be available as part of the next release</td>
     </tr>
   </thead>
   <tbody>

@@ -1,3 +1,38 @@
+commit ad9b22a361367248892a18647c918d23e7323967
+Author: Swathi G Bhat <s-bhat2@ti.com>
+Date:   Mon Dec 14 21:17:17 2026 +0530
+
+    all: all: Updated Static analysis reports for 26.02.00 release
+    
+    Fixes: MCAL-44940
+    
+    Signed-off-by: Swathi G Bhat
+
+ .../csp/am261x/mcal_static_analysis_report.html    | 721 ++++++++++----------
+ .../mcal_static_analysis_report_EthTrcv.html       |  11 +-
+ .../csp/am263px/mcal_static_analysis_report.html   | 737 ++++++++++-----------
+ ...analysis_report_hsm_fss_bootloader_EthTrcv.html |  11 +-
+ .../csp/am263x/mcal_static_analysis_report.html    | 629 +++++++++---------
+ .../mcal_static_analysis_report_EthTrcv.html       |  13 +-
+ 6 files changed, 1052 insertions(+), 1070 deletions(-)
+
+commit 7decc9ac54d49bc03ee5b3f2bdce85fceb1e467b
+Author: Swathi G Bhat <s-bhat2@ti.com>
+Date:   Mon Dec 14 09:54:06 2026 +0530
+
+    all: all: Updated test reports and release notes for 26.02.00 release
+    
+    Fixes: MCAL-44940
+    
+    Signed-off-by: Swathi G Bhat
+
+ AGENTS.md                                   |    2 +-
+ mcal_docs/csp/am261x/mcal_test_report.html  | 2411 +++++++++++-----------
+ mcal_docs/csp/am263px/mcal_test_report.html | 2733 +++++++++++++------------
+ mcal_docs/csp/am263x/mcal_test_report.html  | 2878 +++++++++++++--------------
+ release_notes.md                            |   31 +-
+ 5 files changed, 4126 insertions(+), 3929 deletions(-)
+
 commit b69d45d34a5276eef5bcdc1e45bac9dadb8cc5d5
 Author: Swathi G Bhat <s-bhat2@ti.com>
 Date:   Sat Dec 12 12:40:35 2026 +0530
