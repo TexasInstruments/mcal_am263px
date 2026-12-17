@@ -1,6 +1,6 @@
 # Introduction
 
-This is the release note for MCAL AM26xx 26.02.00.03 done on 15-Dec-2026.
+This is the release note for MCAL AM26xx 26.02.00.04 done on 17-Dec-2026.
 The MCAL package consists of MCAL Driver & Applications for AM26xx family of devices. The MCAL modules are compliant to AUTOSAR specification versioned **4.3.1**.
 Note: This release note describes the changes from previously released version. For details on previous release notes, refer `${MCAL_INSTALL_PATH}/relnotes_archive` folder.
 
@@ -320,6 +320,7 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
       <th style="text-align: left;">Severity</th>
       <th style="text-align: left;">Applicable Platforms</th>
       <th style="text-align: left;">Workaround</th>
+      <th style="text-align: left;">Comments</th>
     </tr>
     <tr>
       <td>MCAL-32422</td>
@@ -327,15 +328,17 @@ Internal Files are organized in V0, V1, V2 and V3 folders. The below table lists
       <td>CDD IPC</td>
       <td>Minor</td>
       <td>AM263x, AM263Px, AM261x</td>
-      <td>Safe IPC is supported but not tested.</td>
+      <td>NA</td>
+      <td>Safe IPC is not validated. This feature shall be depricated in future release.</td>
     </tr>
     <tr>
       <td>MCAL-42396</td>
       <td>Inconsistency of CanTimeoutDuration object between plugin and driver</td>
       <td>CAN</td>
-      <td>Major</td>
+      <td>Minor</td>
       <td>AM263x, AM263Px, AM261x</td>
-      <td>This issue mostly affects small delays. The fix shall be available as part of the next release</td>
+      <td>CanTimeoutDuration is not a time unit: the driver uses (value x 1000) as a CPU-cycle-based software loop count (e.g. 20 gives about 20,000 cycles, roughly 50 us at 400 MHz). Set the value as (required cycles / 1000).</td>
+      <td>Fix will be available in next release.</td>
     </tr>
   </thead>
   <tbody>

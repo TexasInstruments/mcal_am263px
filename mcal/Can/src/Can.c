@@ -222,7 +222,7 @@ VAR(uint8, CAN_VAR_INIT) Can_DrvState = CAN_UNINIT;
  *  \context
  ******************************************************************************/
 /*
- *Design: MCAL-16915, MCAL-17111, MCAL-16964, MCAL-16865
+ *Design: MCAL-16915, MCAL-17111, MCAL-16964, MCAL-16865, MCAL-44961
  */
 static void Can_Initialization(uint8 controller_cntr)
 {
